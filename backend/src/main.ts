@@ -8,6 +8,7 @@ import { INestApplication } from "@nestjs/common/interfaces";
 
 async function bootstrap() {
   const app = await NestFactory.create<INestApplication>(AppModule);
+  app.enableShutdownHooks();
   app.enableCors(corsConfig);
   app.useWebSocketAdapter(new WebsocketAdapter(app));
   const options = new DocumentBuilder()

@@ -1,12 +1,11 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  turbopack: { root: __dirname },
   reactStrictMode: true,
   images: {
-    domains: [
-      "seent.s3.amazonaws.com",
-      "seent.s3.us-west-1.amazonaws.com",
-      "https://seent.s3.amazonaws.com/",
-      "https://seent.s3.us-west-1.amazonaws.com/",
+    remotePatterns: [
+      { protocol: "https", hostname: "seent.s3.amazonaws.com" },
+      { protocol: "https", hostname: "seent.s3.us-west-1.amazonaws.com" },
     ],
   },
 };

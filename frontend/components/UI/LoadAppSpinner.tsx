@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useTheme } from "@mui/system";
+import { useTheme } from "@mui/material/styles";
 import React, { CSSProperties } from "react";
 import { HashLoader } from "react-spinners";
 

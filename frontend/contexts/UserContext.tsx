@@ -14,7 +14,6 @@ import {
 import useSWR from "swr";
 import { JwtPayload, UserEntity } from "../types";
 import { DEFAULT_API as axios } from "../services/api/AxiosInstance";
-import { AxiosRequestConfig } from "axios";
 import { PaletteMode, ThemeProvider } from "@mui/material";
 import getTheme from "../styles/theme";
 
@@ -98,13 +97,13 @@ export const UserProvider = ({ children }: Props) => {
     const t = localStorage.getItem(TOKEN_KEY);
 
     if (t) {
-      axios.interceptors.request.use((config: AxiosRequestConfig) => {
+      axios.interceptors.request.use((config) => {
         const token = localStorage.getItem(TOKEN_KEY);
         if (checkTokenValidity(token)) {
           logout();
-        } else {
-          return config;
+          throw new Error("Session expired");
         }
+        return config;
       });
 
       setTokenData({ ...jwtDecode(t), accessToken: t });

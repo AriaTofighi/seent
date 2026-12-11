@@ -27,8 +27,8 @@ export class RoomUsersService {
     let result: PaginatedResult<RoomUser> | RoomUser[];
     if (page) {
       const paginate = createPaginator({ perPage: perPage });
-      result = await paginate<RoomUser, Prisma.RoomFindManyArgs>(
-        this.prisma.post,
+      result = await paginate<RoomUser, Prisma.RoomUserFindManyArgs>(
+        this.prisma.roomUser,
         queryArgs,
         { page: page }
       );

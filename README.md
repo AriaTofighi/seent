@@ -62,9 +62,9 @@ Follow the steps below to set up the project on your local machine.
 
 ### Prerequisites
 
-- Node.js (v14 or later)
+- Node.js (use a patched Node 24 LTS release, 24.22.1 or newer)
 - PostgreSQL (v10 or later)
-- Yarn or npm (package manager)
+- npm (use npm ci in each app directory)
 
 ### Installation
 
@@ -83,7 +83,7 @@ First, clone the repository:
 
 2. Install the dependencies:
 
-   ```npm install```
+   ```npm ci```
 
 3. Create a `.env.local` file and provide values based on the .env.local.example file
 
@@ -103,7 +103,7 @@ First, clone the repository:
 
 2. Install the dependencies:
 
-   ```npm install```
+   ```npm ci```
 
 3. Create a `.env.local` file and provide values based on the .env.local.example file
 

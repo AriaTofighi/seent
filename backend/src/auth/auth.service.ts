@@ -7,7 +7,7 @@ import { SignUpDto } from "./dto/signup.dto";
 import { UserEntity } from "src/users/entities/user.entity";
 import { JwtPayload } from "utils/types";
 import { OAuth2Client } from "google-auth-library";
-import { ImageType } from "@prisma/client";
+import { ImageType, User } from "@prisma/client";
 
 const client = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
@@ -106,7 +106,7 @@ export class AuthService {
 
     const { email, name, picture } = payload;
 
-    let user = await this.usersService.findOne({
+    let user: User = await this.usersService.findOne({
       email,
     });
 

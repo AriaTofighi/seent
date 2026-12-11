@@ -9,7 +9,9 @@ describe("NotificationsController", () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [NotificationsController],
       providers: [NotificationsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<NotificationsController>(NotificationsController);
   });

@@ -1,5 +1,6 @@
-import { S3 } from "aws-sdk";
-import { Logger, Injectable } from "@nestjs/common";
+import { S3Client } from "@aws-sdk/client-s3";
+import { Upload } from "@aws-sdk/lib-storage";
+import { Injectable } from "@nestjs/common";
 import { randomUUID } from "crypto";
 import { getFileExtension } from "utils/fileUtils";
 @Injectable()
@@ -13,27 +14,13 @@ export class FileUploadService {
   }
 
   async uploadS3(file: Buffer, bucket: string, name: string) {
-    const s3 = this.getS3();
-    const params: S3.PutObjectRequest = {
-      Bucket: bucket,
-      Key: String(name),
-      Body: file,
-    };
-    return new Promise((resolve, reject) => {
-      s3.upload(params, (err, data) => {
-        if (err) {
-          Logger.error(err);
-          reject(err.message);
-        }
-        resolve(data);
-      });
-    });
+    return new Upload({
+      client: this.s3,
+      params: { Bucket: bucket, Key: name, Body: file },
+    }).done();
   }
 
-  getS3() {
-    return new S3({
-      accessKeyId: process.env.AWS_ACCESS_KEY_ID,
-      secretAccessKey: process.env.AWS_SECRET_ACCESS_KEY,
-    });
-  }
+  private readonly s3 = new S3Client({
+    region: process.env.AWS_REGION || "us-west-1",
+  });
 }

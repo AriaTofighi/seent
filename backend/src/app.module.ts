@@ -15,10 +15,7 @@ import { TagsModule } from "./tags/tags.module";
 
 @Module({
   imports: [
-    ThrottlerModule.forRoot({
-      ttl: 15,
-      limit: 25,
-    }),
+    ThrottlerModule.forRoot([{ ttl: 15_000, limit: 25 }]),
     UsersModule,
     PostsModule,
     AuthModule,

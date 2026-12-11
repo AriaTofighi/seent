@@ -1,7 +1,6 @@
 import { Alert, Button, CircularProgress } from "@mui/material";
 import { Box } from "@mui/system";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import useSWR from "swr";
@@ -123,63 +122,73 @@ const PostCard = ({
         variant="outlined"
         sx={{ ...getBoxStyles(), cursor: "pointer", pb: 1.5 }}
       >
-        <Link href={`/posts/${postId}`} legacyBehavior>
-          <Box>
-            <PostCardHeader
-              author={post?.author}
-              userIsOwner={user?.userId === post?.authorId}
-              showActions={showActions}
-              postId={postId}
-              avatar={post.author.images[0]?.url}
-              mutatePosts={mutateAllPosts}
-              isPublic={post.isPublic}
-            />
-            <PostCardBody
-              body={post?.body}
-              image={post?.images[0]}
-              // @ts-ignore
-              replyAuthor={post?.parentPost?.author?.name}
-            />
-            {nestParent && post?.parentPost && (
-              <>
-                {post?.parentPost === "Unauthorized" ? (
-                  <Alert sx={{ my: 2 }} severity="info">
-                    You cannot view the parent post as it has been set to
-                    friends only by the author.
-                  </Alert>
-                ) : (
-                  <Box
-                    sx={{
-                      mt: 2,
-                      mb: 1,
-                      borderLeft: 1,
-                      borderRight: 1,
-                      borderColor: "divider",
-                    }}
-                  >
-                    <PostCard
-                      post={post.parentPost as any}
-                      showActions={false}
-                    />
-                  </Box>
-                )}
-              </>
-            )}
-            <PostCardFooter
-              postDate={formattedDate}
-              userReaction={userReaction}
-              allReactions={post.reactions}
-              showActions={showActions}
-              postId={postId}
-              onReply={onReply}
-              mutatePosts={mutateAllPosts}
-              childPostsCount={post._count?.childPosts ?? 0}
-              isMainPost={isMainPost}
-              postAuthorId={post.authorId}
-              tags={post.postTags}
-            />
-          </Box>
-        </Link>
+        <Box
+          role="link"
+          tabIndex={0}
+          onClick={(event) => {
+            if (event.defaultPrevented) return;
+            event.stopPropagation();
+            void router.push(`/posts/${postId}`);
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && event.target === event.currentTarget)
+              void router.push(`/posts/${postId}`);
+          }}
+        >
+          <PostCardHeader
+            author={post?.author}
+            userIsOwner={user?.userId === post?.authorId}
+            showActions={showActions}
+            postId={postId}
+            avatar={post.author.images[0]?.url}
+            mutatePosts={mutateAllPosts}
+            isPublic={post.isPublic}
+          />
+          <PostCardBody
+            body={post?.body}
+            image={post?.images[0]}
+            // @ts-ignore
+            replyAuthor={post?.parentPost?.author?.name}
+          />
+          {nestParent && post?.parentPost && (
+            <>
+              {post?.parentPost === "Unauthorized" ? (
+                <Alert sx={{ my: 2 }} severity="info">
+                  You cannot view the parent post as it has been set to
+                  friends only by the author.
+                </Alert>
+              ) : (
+                <Box
+                  sx={{
+                    mt: 2,
+                    mb: 1,
+                    borderLeft: 1,
+                    borderRight: 1,
+                    borderColor: "divider",
+                  }}
+                >
+                  <PostCard
+                    post={post.parentPost as any}
+                    showActions={false}
+                  />
+                </Box>
+              )}
+            </>
+          )}
+          <PostCardFooter
+            postDate={formattedDate}
+            userReaction={userReaction}
+            allReactions={post.reactions}
+            showActions={showActions}
+            postId={postId}
+            onReply={onReply}
+            mutatePosts={mutateAllPosts}
+            childPostsCount={post._count?.childPosts ?? 0}
+            isMainPost={isMainPost}
+            postAuthorId={post.authorId}
+            tags={post.postTags}
+          />
+        </Box>
       </StyledCard>
 
       {expanded && (

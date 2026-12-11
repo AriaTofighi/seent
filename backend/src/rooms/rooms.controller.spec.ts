@@ -9,7 +9,9 @@ describe("RoomsController", () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [RoomsController],
       providers: [RoomsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<RoomsController>(RoomsController);
   });

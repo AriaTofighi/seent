@@ -9,7 +9,9 @@ describe('ReactionsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ReactionsController],
       providers: [ReactionsService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<ReactionsController>(ReactionsController);
   });

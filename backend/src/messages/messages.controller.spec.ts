@@ -9,7 +9,9 @@ describe("MessagesController", () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [MessagesController],
       providers: [MessagesService],
-    }).compile();
+    })
+      .useMocker(() => ({}))
+      .compile();
 
     controller = module.get<MessagesController>(MessagesController);
   });
